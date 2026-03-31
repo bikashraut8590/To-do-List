@@ -1,0 +1,412 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Personal Planner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#" class="logo">My Planner</a>
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+        >
+          Dark mode
+        </button>
+        <div
+          class="mobile-menu"
+          aria-label="Toggle menu"
+          role="button"
+          tabindex="0"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="page">
+      <section id="home" class="page-view">
+        <section class="hero intro-animation">
+          <div class="hero-card">
+            <div class="eyebrow">Personal daily flow</div>
+            <h1>Your real-life to-do list, all in one place.</h1>
+            <p>
+              Track work, home, errands, and small reminders the way you
+              actually plan your day. Add due dates, priorities, and notes so
+              each task feels clear instead of vague.
+            </p>
+            <div class="hero-highlights">
+              <div class="pill">Today first</div>
+              <div class="pill">Priority aware</div>
+              <div class="pill">Saved in this browser</div>
+            </div>
+          </div>
+          <div class="panel intro-delay">
+            <div class="summary-grid">
+              <div class="summary-card">
+                <strong class="today-count">0</strong>
+                <span>Tasks for today</span>
+              </div>
+              <div class="summary-card">
+                <strong class="open-count">0</strong>
+                <span>Still open</span>
+              </div>
+              <div class="summary-card">
+                <strong class="done-count">0</strong>
+                <span>Completed</span>
+              </div>
+              <div class="summary-card">
+                <strong class="completion-rate">0%</strong>
+                <span>Progress so far</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="workspace">
+          <aside class="panel">
+            <h2>Add a task</h2>
+            <p class="section-copy">
+              Capture the task with enough detail that future-you knows exactly
+              what to do.
+            </p>
+
+            <div class="quick-form">
+              <input
+                type="text"
+                class="todo-input"
+                placeholder="What needs to get done?"
+                maxlength="120"
+              />
+              <textarea
+                class="todo-notes-input"
+                placeholder="Optional notes, like what to bring or where to start"
+              ></textarea>
+              <div class="form-row">
+                <select class="category-input">
+                  <option value="Personal">Personal</option>
+                  <option value="Work">Work</option>
+                  <option value="Health">Health</option>
+                  <option value="Errands">Errands</option>
+                  <option value="Finance">Finance</option>
+                </select>
+                <select class="priority-input">
+                  <option value="high">High priority</option>
+                  <option value="medium" selected>Medium priority</option>
+                  <option value="low">Low priority</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <select class="status-input">
+                  <option value="planned" selected>Planned</option>
+                  <option value="in-progress">In progress</option>
+                  <option value="waiting">Waiting</option>
+                </select>
+                <input type="time" class="time-input" />
+              </div>
+              <div class="date-tools">
+                <input type="date" class="date-input" />
+                <div class="date-shortcuts">
+                  <button class="shortcut-btn" type="button" data-date="today">
+                    Today
+                  </button>
+                  <button
+                    class="shortcut-btn"
+                    type="button"
+                    data-date="tomorrow"
+                  >
+                    Tomorrow
+                  </button>
+                  <button
+                    class="shortcut-btn"
+                    type="button"
+                    data-date="weekend"
+                  >
+                    This weekend
+                  </button>
+                  <button class="shortcut-btn" type="button" data-date="clear">
+                    No date
+                  </button>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="add-btn">Save task</button>
+                <button class="ghost-btn cancel-edit-btn hidden" type="button">
+                  Cancel
+                </button>
+              </div>
+            </div>
+
+            <div class="focus-list">
+              <button
+                class="focus-item"
+                type="button"
+                data-focus-filter="today"
+              >
+                <span>Today's focus</span>
+                <small class="daily-focus">0 tasks due today</small>
+              </button>
+              <button
+                class="focus-item"
+                type="button"
+                data-focus-filter="overdue"
+              >
+                <span>Nearest overdue</span>
+                <small class="next-deadline">0 overdue items</small>
+              </button>
+            </div>
+
+            <div class="reminder-card">
+              <h3>Browser reminders</h3>
+              <p>
+                Turn on notifications to get reminders only for your own
+                due-soon tasks while this planner is open.
+              </p>
+              <label class="notification-toggle" for="notifications-toggle">
+                <span>Notifications</span>
+                <input
+                  id="notifications-toggle"
+                  class="notifications-toggle"
+                  type="checkbox"
+                />
+                <span class="toggle-slider" aria-hidden="true"></span>
+              </label>
+              <small class="notification-status"
+                >Notifications are currently off.</small
+              >
+            </div>
+          </aside>
+
+          <section class="task-board">
+            <div class="board-top">
+              <div>
+                <h2>Task board</h2>
+                <p class="section-copy">
+                  Filter by what matters right now and keep your list tidy
+                  without losing context.
+                </p>
+              </div>
+              <input
+                type="search"
+                class="search-input"
+                placeholder="Search tasks, notes, or category"
+              />
+            </div>
+
+            <div class="controls">
+              <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="today">
+                  Due today
+                </button>
+                <button class="filter-btn" data-filter="open">Open</button>
+                <button class="filter-btn" data-filter="completed">
+                  Completed
+                </button>
+                <button class="filter-btn" data-filter="high">
+                  High priority
+                </button>
+                <button class="filter-btn" data-filter="overdue">
+                  Overdue
+                </button>
+              </div>
+            </div>
+
+            <ul class="todo-list"></ul>
+
+            <div class="stats">
+              <div class="stat-line">
+                <span class="total-count">Total: 0</span>
+                <span class="completed-count">Completed: 0</span>
+                <span class="pending-count">Pending: 0</span>
+              </div>
+              <div class="task-actions">
+                <button class="ghost-btn completed-history-btn" type="button">
+                  Show history
+                </button>
+                <button class="clear-btn" disabled>Clear completed</button>
+                <button class="ghost-btn reset-all-btn" type="button">
+                  Reset all tasks
+                </button>
+              </div>
+            </div>
+
+            <div class="history-panel hidden">
+              <div class="history-header">
+                <h3>Completed tasks</h3>
+                <span class="history-count">0 saved</span>
+              </div>
+              <ul class="history-list"></ul>
+            </div>
+          </section>
+        </section>
+      </section>
+      <section id="about" class="about-page page-view">
+        <section class="hero">
+          <div>
+            <div class="eyebrow">About this planner</div>
+            <h1>
+              A personal planner designed for real routines and real priorities.
+            </h1>
+            <p>
+              My Personal Planner is more than a simple checklist. It is a
+              browser-based task manager built to help you organize daily life
+              in a way that feels calm, clear, and useful. Whether you are
+              tracking work follow-ups, home tasks, errands, study goals, or
+              personal reminders, the planner keeps everything in one place.
+            </p>
+            <div class="hero-tags">
+              <span class="tag">Simple to use</span>
+              <span class="tag">Built for daily planning</span>
+              <span class="tag">Focused on clarity</span>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="mini-card">
+              <strong>What it helps with</strong>
+              <p>
+                It brings scattered reminders, deadlines, and notes into one
+                organized space so you can quickly see what needs attention now.
+              </p>
+            </div>
+            <div class="mini-card">
+              <strong>Why it stands out</strong>
+              <p>
+                The experience is intentionally warm and lightweight, making
+                task planning feel manageable instead of overwhelming.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <article class="story-card">
+            <h2 class="section-title">Why this project matters</h2>
+            <p class="section-copy">
+              Most to-do lists are good at collecting tasks, but not always good
+              at helping you act on them. This planner was created to make tasks
+              easier to understand at a glance by adding the details that
+              matter: category, priority, status, due date, due time, and notes.
+            </p>
+            <p class="section-copy">
+              The goal is to support everyday planning without adding
+              unnecessary complexity. You can capture tasks quickly, filter what
+              matters, search through your list, review completed work, and stay
+              aware of deadlines from a single dashboard.
+            </p>
+
+            <div class="story-list">
+              <div class="story-item">
+                Organize personal, work, home, study, and errand tasks in one
+                consistent workflow.
+              </div>
+              <div class="story-item">
+                Add notes and context so each task still makes sense when you
+                return to it later.
+              </div>
+              <div class="story-item">
+                Use search and filters to focus on today, open items, completed
+                tasks, high-priority work, or overdue reminders.
+              </div>
+            </div>
+          </article>
+
+          <aside class="creator-card">
+            <div class="creator-top">
+              <div>
+                <div class="creator-name">
+                  <div class="name-badge"><span>BR</span></div>
+                  <h2>Bikash Raut</h2>
+                </div>
+                <p>
+                  Data Analyst &amp; AI Enthusiast | Power BI Intern (Microsoft
+                  Elevate - AICTE) | Data Science Intern @ Future Interns | IIT
+                  Jodhpur | SQL | Python | AI &amp; ML | Power BI | Excel |
+                  Frontend Developer
+                </p>
+              </div>
+            </div>
+            <p>
+              This version is designed to feel less like a classroom sample and
+              more like a practical tool you would actually keep open during the
+              day. The layout, wording, and features all aim to support a real
+              personal workflow.
+            </p>
+
+            <div class="stats-strip">
+              <div class="stat-box">
+                <strong>5</strong>
+                <span>Core task categories</span>
+              </div>
+              <div class="stat-box">
+                <strong>3</strong>
+                <span>Priority levels</span>
+              </div>
+              <div class="stat-box">
+                <strong>100%</strong>
+                <span>Browser-based experience</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="features">
+          <div class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>Detailed task planning</h3>
+            <p>
+              Each task can include notes, category, priority, status, date, and
+              time, helping you capture tasks as real plans instead of short,
+              unclear labels.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Focus on what matters now</h3>
+            <p>
+              Built-in summaries and filters make it easier to spot what is due
+              today, what is still open, what has been completed, and what may
+              be falling behind.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Private and easy to access</h3>
+            <p>
+              The planner runs directly in your browser and stores your tasks on
+              your device, which makes it quick to open, easy to use, and simple
+              to return to anytime.
+            </p>
+          </div>
+        </section>
+
+        <section class="closing-card">
+          <h2 class="section-title">
+            A planner that stays clear from start to finish
+          </h2>
+          <p>
+            This About page explains the purpose behind the project while
+            matching the same calm visual style as the main planner. Together,
+            both pages create a simple and complete experience for managing
+            personal tasks with more confidence and less clutter.
+          </p>
+          <a href="#home" class="back-btn">Back to planner</a>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
